@@ -308,7 +308,7 @@
       background-color: var(--orange-hover);
     }
 
-    /* Matches & Share Sections */
+    /* Matches & Reveal Sections */
     .section-card {
       background-color: var(--surface);
       border: 1px solid var(--hairline);
@@ -371,12 +371,71 @@
       border: 1.5px solid var(--ink);
     }
 
+    .match-sub {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--orange);
+    }
+
     .match-tag {
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .reveal-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background-color: var(--warm-stone);
+      border: 1px solid var(--hairline);
+    }
+
+    .reveal-banner.active {
+      display: block;
+    }
+
+    .reveal-title {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .reveal-copy {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-reveal {
+      background-color: var(--orange);
+      color: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-reveal:hover {
+      background-color: var(--orange-hover);
     }
 
     .btn-soft {
@@ -469,7 +528,16 @@
       <div class="section-eyebrow">Matches</div>
       <h2 class="section-heading">Your Keepers (<span id="matchCount">0</span>)</h2>
       <ul id="matchList" class="match-list"></ul>
-      <button type="button" id="restartDeckBtn" class="btn-soft">Reset Discovery</button>
+
+      <div class="btn-row">
+        <button type="button" id="revealBtn" class="btn-reveal">Reveal Identities</button>
+        <button type="button" id="restartDeckBtn" class="btn-soft">Reset Discovery</button>
+      </div>
+
+      <div id="revealBanner" class="reveal-banner" aria-live="polite">
+        <h3 id="revealTitle" class="reveal-title"></h3>
+        <p id="revealCopy" class="reveal-copy"></p>
+      </div>
     </section>
 
     <section class="section-card" aria-label="Share">
@@ -486,12 +554,12 @@
   <script>
     const SITE_URL = "https://BearsBelonginChicago.com";
 
-    // Six blind site profiles—no real site names revealed, no dome vs. open-air tags
-    // Portrait photo + Hinge prompts focused on taxpayer cost and transit options
     const PROFILES = [
       {
         id: "michael_r",
         label: "Michael R.",
+        realSite: "Michael Reese Hospital (Bronzeville)",
+        isChicago: true,
         age: "34",
         status: "Active today",
         photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
@@ -505,6 +573,8 @@
       {
         id: "ulysses_s",
         label: "Ulysses S.",
+        realSite: "U.S. Steel South Works",
+        isChicago: true,
         age: "38",
         status: "Active today",
         photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
@@ -518,6 +588,8 @@
       {
         id: "shields_w",
         label: "Shields W.",
+        realSite: "35th & Shields (Bridgeport)",
+        isChicago: true,
         age: "31",
         status: "Active now",
         photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
@@ -531,6 +603,8 @@
       {
         id: "arlington_p",
         label: "Arlington P.",
+        realSite: "Arlington Heights",
+        isChicago: false,
         age: "36",
         status: "Active today",
         photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
@@ -544,6 +618,8 @@
       {
         id: "lakefront_l",
         label: "Lakefront L.",
+        realSite: "Museum Campus",
+        isChicago: true,
         age: "29",
         status: "Active now",
         photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
@@ -557,6 +633,8 @@
       {
         id: "calumet_s",
         label: "Calumet S.",
+        realSite: "Hammond, IN",
+        isChicago: false,
         age: "35",
         status: "Active today",
         photo: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=800&q=80",
@@ -582,6 +660,7 @@
     let idx = 0;
     let keepers = [];
     let busy = false;
+    let isRevealed = false;
 
     const cardStageEl = document.getElementById("cardStage");
     const progressTextEl = document.getElementById("progressText");
@@ -590,7 +669,11 @@
     const likeBtn = document.getElementById("likeBtn");
     const matchCountEl = document.getElementById("matchCount");
     const matchListEl = document.getElementById("matchList");
+    const revealBtn = document.getElementById("revealBtn");
     const restartDeckBtn = document.getElementById("restartDeckBtn");
+    const revealBannerEl = document.getElementById("revealBanner");
+    const revealTitleEl = document.getElementById("revealTitle");
+    const revealCopyEl = document.getElementById("revealCopy");
     const groupChatBtn = document.getElementById("groupChatBtn");
     const igStoryBtn = document.getElementById("igStoryBtn");
     const shareFeedback = document.getElementById("shareFeedback");
@@ -602,12 +685,15 @@
         progressFillEl.style.width = "100%";
         passBtn.disabled = true;
         likeBtn.disabled = true;
+        isRevealed = true;
+        renderKeepers();
+        renderRevealSummary();
 
         cardStageEl.innerHTML = `
           <div class="prompt-card">
-            <div class="section-eyebrow">All Profiles Seen</div>
-            <h2 class="section-heading">You've reviewed all 6 profiles.</h2>
-            <p class="prompt-answer">Check your matches below and share your picks with the group chat.</p>
+            <div class="section-eyebrow">Identities Revealed</div>
+            <h2 class="section-heading">All 6 blind profiles unmasked.</h2>
+            <p class="prompt-answer">See who you matched with below and send it to the group chat.</p>
           </div>
         `;
         return;
@@ -688,20 +774,41 @@
           avatar.src = FALLBACK_SVG;
         };
 
+        const textWrap = document.createElement("div");
         const nameSpan = document.createElement("span");
         nameSpan.textContent = m.label;
+        textWrap.appendChild(nameSpan);
+
+        if (isRevealed) {
+          const subSpan = document.createElement("span");
+          subSpan.className = "match-sub";
+          subSpan.textContent = m.realSite;
+          textWrap.appendChild(subSpan);
+        }
 
         person.appendChild(avatar);
-        person.appendChild(nameSpan);
+        person.appendChild(textWrap);
 
         const right = document.createElement("span");
         right.className = "match-tag";
-        right.textContent = "Matched";
+        right.textContent = isRevealed ? (m.isChicago ? "Chicago" : "Out of Town") : "Matched";
 
         li.appendChild(person);
         li.appendChild(right);
         matchListEl.appendChild(li);
       });
+    }
+
+    function renderRevealSummary() {
+      if (keepers.length === 0) {
+        revealTitleEl.textContent = "You passed on everyone.";
+        revealCopyEl.textContent = "All 6 profiles were Michael R. (Michael Reese), Ulysses S. (U.S. Steel South Works), Shields W. (35th & Shields), Arlington P. (Arlington Heights), Lakefront L. (Museum Campus), and Calumet S. (Hammond, IN).";
+      } else {
+        const chicagoCount = keepers.filter((k) => k.isChicago).length;
+        revealTitleEl.textContent = `${chicagoCount} of ${keepers.length} matched in Chicago`;
+        revealCopyEl.textContent = keepers.map((k) => `${k.label} = ${k.realSite}`).join(" • ");
+      }
+      revealBannerEl.classList.add("active");
     }
 
     function decide(liked) {
@@ -762,17 +869,25 @@
     passBtn.addEventListener("click", () => decide(false));
     likeBtn.addEventListener("click", () => decide(true));
 
+    revealBtn.addEventListener("click", () => {
+      isRevealed = true;
+      renderKeepers();
+      renderRevealSummary();
+    });
+
     restartDeckBtn.addEventListener("click", () => {
       idx = 0;
       keepers = [];
       busy = false;
+      isRevealed = false;
+      revealBannerEl.classList.remove("active");
       renderKeepers();
       renderCard();
     });
 
     function getMatchSummary() {
       if (keepers.length === 0) return "";
-      const list = keepers.map((m) => m.label).join(", ");
+      const list = keepers.map((m) => (isRevealed ? `${m.label} (${m.realSite})` : m.label)).join(", ");
       return `Matched with: ${list}.`;
     }
 
