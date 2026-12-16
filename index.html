@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papa Bear's Stadium Match</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --navy: #0B162A;
+      --orange: #E64100;
+      --orange-hover: #C73800;
+      --navy-soft: #F3F5F8;
+      --line: #DCE2EC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--navy);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.42;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 36px 18px 84px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 6.2vw, 3.1rem);
+      line-height: 1.07;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+    }
+
+    h1 .accent {
+      color: var(--orange);
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background-color: var(--navy-soft);
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .papa-badge {
+      background-color: var(--navy);
+      color: var(--bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .papa-badge span {
+      color: var(--orange);
+    }
+
+    /* Dating Card */
+    .profile-card {
+      border: 3px solid var(--navy);
+      border-radius: 14px;
+      background-color: var(--bg);
+      overflow: hidden;
+      margin-bottom: 16px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .profile-card.swipe-left {
+      transform: translateX(-48px) rotate(-4deg);
+      opacity: 0.35;
+    }
+
+    .profile-card.swipe-right {
+      transform: translateX(48px) rotate(4deg);
+      opacity: 0.35;
+    }
+
+    .profile-top {
+      background-color: var(--navy);
+      color: var(--bg);
+      padding: 18px 20px;
+    }
+
+    .profile-kicker {
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .profile-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .style-chip {
+      background-color: var(--orange);
+      color: var(--bg);
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .style-chip.open-air {
+      background-color: var(--bg);
+      color: var(--navy);
+    }
+
+    .profile-tagline {
+      margin: 8px 0 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #E6ECF5;
+    }
+
+    .profile-body {
+      padding: 18px 20px;
+    }
+
+    .prompt-block {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .prompt-block:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .prompt-q {
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--orange);
+      margin-bottom: 3px;
+    }
+
+    .prompt-a {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Swipe Buttons */
+    .swipe-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-pass {
+      background-color: var(--bg);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-pass:hover:not(:disabled) {
+      background-color: var(--navy-soft);
+    }
+
+    .btn-match {
+      background-color: var(--orange);
+      color: var(--bg);
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-match:hover:not(:disabled) {
+      background-color: var(--orange-hover);
+    }
+
+    .btn-pass:disabled,
+    .btn-match:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Matches Box */
+    section.panel {
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 20px;
+      background-color: var(--bg);
+      margin-bottom: 24px;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      margin: 0 0 4px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .match-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-item {
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background-color: var(--navy-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .match-badge {
+      background-color: var(--orange);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-orange {
+      background-color: var(--orange);
+      color: var(--bg);
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-orange:hover:not(:disabled) {
+      background-color: var(--orange-hover);
+    }
+
+    .btn-orange:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: var(--bg);
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-navy:hover {
+      background-color: var(--orange);
+    }
+
+    .btn-outline {
+      background-color: var(--bg);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--navy-soft);
+    }
+
+    /* Counter & Petition */
+    .count-banner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background-color: var(--navy);
+      color: var(--bg);
+      padding: 18px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .count-number {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .count-label {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--bg);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 11px 13px;
+      font-size: 1rem;
+      color: var(--navy);
+      background-color: var(--bg);
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 2px rgba(230, 65, 0, 0.2);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 20px;
+      padding: 13px;
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+      background-color: var(--navy-soft);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--orange);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-text {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--navy);
+    }
+
+    .btn-submit {
+      width: 100%;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-height: 1.3rem;
+    }
+
+    .status-success {
+      color: var(--navy);
+    }
+
+    .status-error {
+      color: var(--orange);
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .share-feedback {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--orange);
+      min-height: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Papa Bear's Stadium <span class="accent">Match</span>.</h1>
+    <p class="lead">You're George Halas on a dating app. Swipe right on a keeper, swipe left on a headache—every site comes with a roof style.</p>
+
+    <div class="app-header">
+      <span class="papa-badge">Profile: <span>George Halas</span></span>
+      <span id="deckProgress">1 of 12</span>
+    </div>
+
+    <div id="deckArea"></div>
+
+    <div class="swipe-bar">
+      <button type="button" id="passBtn" class="btn-pass">← Swipe Left (Pass)</button>
+      <button type="button" id="matchBtn" class="btn-match">Swipe Right (Keeper) →</button>
+    </div>
+
+    <section class="panel" aria-label="George Halas Matches">
+      <div class="kicker">It's a Match</div>
+      <h2>Your Keepers (<span id="matchCount">0</span>)</h2>
+      <ul id="matchList" class="match-list"></ul>
+      <button type="button" id="resetDeckBtn" class="btn-outline">Start Swiping Again</button>
+    </section>
+
+    <div class="count-banner" aria-live="polite">
+      <div id="signatureCount" class="count-number">—</div>
+      <div class="count-label">people who believe the Bears belong in Chicago</div>
+    </div>
+
+    <section class="panel" aria-label="Petition Form">
+      <h2>I believe the Bears Belong in Chicago.</h2>
+
+      <form id="petitionForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="George Halas" required />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="papabear@chicago.com" required />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="zip">Zip Code</label>
+          <input id="zip" name="zip" type="text" inputmode="numeric" maxlength="10" placeholder="60605" required />
+        </div>
+
+        <label class="checkbox-row" for="confirmed">
+          <input id="confirmed" name="confirmed" type="checkbox" required />
+          <span class="checkbox-text">Yes! The Bears Belong in Chicago.</span>
+        </label>
+
+        <button type="submit" id="submitBtn" class="btn-orange btn-submit">Sign the Petition</button>
+
+        <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="panel" aria-label="Share">
+      <h2>Spread the Word</h2>
+      <div class="share-actions">
+        <button type="button" id="groupChatBtn" class="btn-navy">Hit Up the Group Chat</button>
+        <button type="button" id="igStoryBtn" class="btn-outline">Post to IG Stories</button>
+      </div>
+      <div id="shareFeedback" class="share-feedback" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby9uoTRjhHGEFPUkP0tyAUblN8jrtdlOTdW6HDWt7aA_P9tz_YPCIHDwAYZUeeUCKs/exec";
+    const SITE_URL = "https://BearsBelonginChicago.com";
+
+    const PROFILES = [
+      {
+        id: "35th_shields_open",
+        site: "35th & Shields",
+        style: "Open-Air",
+        tagline: "South Side loyalty, train stops right outside, and zero suburban detours.",
+        prompts: [
+          { q: "Looking for", a: "Someone who loves a classic Sunday without a two-hour drive." },
+          { q: "Green flag", a: "Red Line, Green Line, Metra, and highway access already in place." },
+          { q: "Red flag", a: "January wind off the field if you forgot your heavy coat." }
+        ]
+      },
+      {
+        id: "35th_shields_dome",
+        site: "35th & Shields",
+        style: "Domed",
+        tagline: "Keep the Bridgeport neighborhood energy, add a roof for year-round nights.",
+        prompts: [
+          { q: "Looking for", a: "A city address that hosts Final Fours and concerts without leaving town." },
+          { q: "Green flag", a: "Stays in Chicago while upgrading weather comfort." },
+          { q: "Red flag", a: "A dome adds serious cost on top of city site work." }
+        ]
+      },
+      {
+        id: "arlington_heights_dome",
+        site: "Arlington Heights",
+        style: "Domed",
+        tagline: "326 acres of open space and a big roof—if you don't mind packing up the city.",
+        prompts: [
+          { q: "Looking for", a: "Room for a huge campus, hotels, and a climate-controlled roof." },
+          { q: "Green flag", a: "Plenty of acreage to build a brand-new district." },
+          { q: "Red flag", a: "Leaves Chicago city limits and brings tax & transit debates." }
+        ]
+      },
+      {
+        id: "arlington_heights_open",
+        site: "Arlington Heights",
+        style: "Open-Air",
+        tagline: "Suburban turf under the open sky, far from the downtown skyline.",
+        prompts: [
+          { q: "Looking for", a: "Wide-open suburban elbow room without a dome price tag." },
+          { q: "Green flag", a: "Big parcel with Metra access in the northwest suburbs." },
+          { q: "Red flag", a: "Farther for city fans and still faces local tax hurdles." }
+        ]
+      },
+      {
+        id: "michael_reese_dome",
+        site: "Michael Reese Hospital",
+        style: "Domed",
+        tagline: "Bronzeville footprint with big entertainment ambitions and a roof overhead.",
+        prompts: [
+          { q: "Looking for", a: "A major Chicago redevelopment play built for year-round events." },
+          { q: "Green flag", a: "Keeps the team in the city with room for a surrounding district." },
+          { q: "Red flag", a: "Complex parcel assembly and a hefty price tag." }
+        ]
+      },
+      {
+        id: "michael_reese_open",
+        site: "Michael Reese Hospital",
+        style: "Open-Air",
+        tagline: "Bronzeville city plot with open-air football and lake-adjacent breeze.",
+        prompts: [
+          { q: "Looking for", a: "A city-limits comeback without paying for a dome." },
+          { q: "Green flag", a: "Close to South Side roots and transit corridors." },
+          { q: "Red flag", a: "Site work and weather still test your patience." }
+        ]
+      },
+      {
+        id: "museum_campus_open",
+        site: "Museum Campus",
+        style: "Open-Air",
+        tagline: "Skyline views, lakefront tradition, and the fight song staying right where it belongs.",
+        prompts: [
+          { q: "Looking for", a: "Unmistakable Chicago views and classic open-air football." },
+          { q: "Green flag", a: "Iconic lakefront setting and downtown energy." },
+          { q: "Red flag", a: "Tight space, park rules, and brutal lakefront wind." }
+        ]
+      },
+      {
+        id: "museum_campus_dome",
+        site: "Museum Campus",
+        style: "Domed",
+        tagline: "Prime lakefront real estate tucked under a roof for all-season events.",
+        prompts: [
+          { q: "Looking for", a: "Skyline prestige plus shelter from lakefront winters." },
+          { q: "Green flag", a: "Unbeatable location near downtown and transit." },
+          { q: "Red flag", a: "High cost and heavy lakefront/civic scrutiny." }
+        ]
+      },
+      {
+        id: "south_works_open",
+        site: "U.S. Steel South Works",
+        style: "Open-Air",
+        tagline: "Massive South Side lakefront tract with old steel-mill grit and open skies.",
+        prompts: [
+          { q: "Looking for", a: "Serious lakefront acreage inside Chicago limits." },
+          { q: "Green flag", a: "Huge footprint on the water with room to grow." },
+          { q: "Red flag", a: "Cleanup work and transit upgrades take real time." }
+        ]
+      },
+      {
+        id: "south_works_dome",
+        site: "U.S. Steel South Works",
+        style: "Domed",
+        tagline: "Big lakefront master plan on the South Side with a dome for every season.",
+        prompts: [
+          { q: "Looking for", a: "A sprawling city lakefront build ready for big events." },
+          { q: "Green flag", a: "Massive land tract inside Chicago." },
+          { q: "Red flag", a: "Heavy upfront site cleanup, transit buildout, and dome costs." }
+        ]
+      },
+      {
+        id: "hammond_open",
+        site: "Hammond, IN",
+        style: "Open-Air",
+        tagline: "Crosses the state line with highway access—and smokestacks in the background.",
+        prompts: [
+          { q: "Looking for", a: "A border-state incentive pitch right off the expressway." },
+          { q: "Green flag", a: "Easy highway reach from Northwest Indiana." },
+          { q: "Red flag", a: "Leaves Illinois/Chicago and brings smokestack jokes." }
+        ]
+      },
+      {
+        id: "hammond_dome",
+        site: "Hammond, IN",
+        style: "Domed",
+        tagline: "Indiana border play with a roof—a tough sell if you love Chicago.",
+        prompts: [
+          { q: "Looking for", a: "State-line incentives and a covered field." },
+          { q: "Green flag", a: "Highway corridor and dome weather protection." },
+          { q: "Red flag", a: "Leaves Chicago behind for a border-state gamble." }
+        ]
+      }
+    ];
+
+    let currentIndex = 0;
+    let matches = [];
+    let isAnimating = false;
+
+    const deckAreaEl = document.getElementById("deckArea");
+    const deckProgressEl = document.getElementById("deckProgress");
+    const passBtn = document.getElementById("passBtn");
+    const matchBtn = document.getElementById("matchBtn");
+    const matchCountEl = document.getElementById("matchCount");
+    const matchListEl = document.getElementById("matchList");
+    const resetDeckBtn = document.getElementById("resetDeckBtn");
+    const countEl = document.getElementById("signatureCount");
+    const form = document.getElementById("petitionForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const groupChatBtn = document.getElementById("groupChatBtn");
+    const igStoryBtn = document.getElementById("igStoryBtn");
+    const shareFeedback = document.getElementById("shareFeedback");
+
+    function renderDeck() {
+      const total = PROFILES.length;
+      if (currentIndex >= total) {
+        deckProgressEl.textContent = `Done (${total} of ${total})`;
+        passBtn.disabled = true;
+        matchBtn.disabled = true;
+        deckAreaEl.innerHTML = `
+          <div class="profile-card">
+            <div class="profile-top">
+              <div class="profile-kicker">Deck Complete</div>
+              <h2 class="profile-name" style="color:#FFFFFF;">Papa Bear Has Swiped All 12</h2>
+              <p class="profile-tagline">Check your keepers below, sign the petition, or share your match list.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const p = PROFILES[currentIndex];
+      deckProgressEl.textContent = `${currentIndex + 1} of ${total}`;
+      passBtn.disabled = false;
+      matchBtn.disabled = false;
+
+      const chipClass = p.style === "Open-Air" ? "style-chip open-air" : "style-chip";
+      const promptsHtml = p.prompts
+        .map(
+          (pr) => `
+          <div class="prompt-block">
+            <div class="prompt-q">${pr.q}</div>
+            <div class="prompt-a">${pr.a}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      deckAreaEl.innerHTML = `
+        <article id="activeCard" class="profile-card">
+          <div class="profile-top">
+            <div class="profile-kicker">Stadium Profile</div>
+            <div class="profile-name-row">
+              <h2 class="profile-name">${p.site}</h2>
+              <span class="${chipClass}">${p.style}</span>
+            </div>
+            <p class="profile-tagline">${p.tagline}</p>
+          </div>
+          <div class="profile-body">${promptsHtml}</div>
+        </article>
+      `;
+
+      attachCardDragHandlers();
+    }
+
+    function renderMatches() {
+      matchCountEl.textContent = String(matches.length);
+      matchListEl.innerHTML = "";
+
+      if (matches.length === 0) {
+        const li = document.createElement("li");
+        li.className = "match-item";
+        li.textContent = "No keepers yet—swipe right on a site + style to match.";
+        matchListEl.appendChild(li);
+        return;
+      }
+
+      matches.forEach((m) => {
+        const li = document.createElement("li");
+        li.className = "match-item";
+
+        const span = document.createElement("span");
+        span.textContent = `${m.site} • ${m.style}`;
+
+        const badge = document.createElement("span");
+        badge.className = "match-badge";
+        badge.textContent = "Keeper";
+
+        li.appendChild(span);
+        li.appendChild(badge);
+        matchListEl.appendChild(li);
+      });
+    }
+
+    function handleSwipe(liked) {
+      if (isAnimating || currentIndex >= PROFILES.length) return;
+      isAnimating = true;
+
+      const currentProfile = PROFILES[currentIndex];
+      const cardEl = document.getElementById("activeCard");
+
+      if (liked) {
+        matches.push(currentProfile);
+        renderMatches();
+      }
+
+      if (cardEl) {
+        cardEl.classList.add(liked ? "swipe-right" : "swipe-left");
+      }
+
+      setTimeout(() => {
+        currentIndex += 1;
+        isAnimating = false;
+        renderDeck();
+      }, 190);
+    }
+
+    function attachCardDragHandlers() {
+      const cardEl = document.getElementById("activeCard");
+      if (!cardEl) return;
+
+      let startX = 0;
+      let dragging = false;
+
+      cardEl.addEventListener("pointerdown", (e) => {
+        startX = e.clientX;
+        dragging = true;
+      });
+
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          cardEl.style.transform = `translateX(${dx}px) rotate(${dx * 0.03}deg)`;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("pointerup", (e) => {
+        if (!dragging) return;
+        dragging = false;
+        const dx = e.clientX - startX;
+        cardEl.style.transform = "";
+        if (dx > 75) {
+          handleSwipe(true);
+        } else if (dx < -75) {
+          handleSwipe(false);
+        }
+      });
+    }
+
+    passBtn.addEventListener("click", () => handleSwipe(false));
+    matchBtn.addEventListener("click", () => handleSwipe(true));
+
+    resetDeckBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      matches = [];
+      isAnimating = false;
+      renderMatches();
+      renderDeck();
+    });
+
+    function formatCount(val) {
+      const num = Number(val);
+      return Number.isFinite(num) ? num.toLocaleString() : "0";
+    }
+
+    async function fetchCount() {
+      try {
+        const res = await fetch(WEB_APP_URL, { method: "GET" });
+        const data = await res.json();
+        if (data && data.status === "success" && typeof data.count !== "undefined") {
+          countEl.textContent = formatCount(data.count);
+        }
+      } catch (err) {
+        if (countEl.textContent === "—") {
+          countEl.textContent = "0";
+        }
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const zip = form.zip.value.trim();
+      const confirmed = form.confirmed.checked;
+
+      if (!name || !email || !zip) {
+        statusMsg.className = "status-msg status-error";
+        statusMsg.textContent = "Please fill out your name, email address, and zip code.";
+        return;
+      }
+
+      if (!confirmed) {
+        statusMsg.className = "status-msg status-error";
+        statusMsg.textContent = "Check the box to confirm: Yes! The Bears Belong in Chicago.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        const params = new URLSearchParams();
+        params.append("name", name);
+        params.append("email", email);
+        params.append("zip", zip);
+        params.append("confirmed", "true");
+
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          body: params
+        });
+
+        let updatedCount = null;
+        try {
+          const data = await res.json();
+          if (data && typeof data.count !== "undefined") {
+            updatedCount = data.count;
+          }
+        } catch (_) {}
+
+        form.reset();
+        statusMsg.className = "status-msg status-success";
+        statusMsg.textContent = "Signed. Bears belong in Chicago.";
+
+        if (updatedCount !== null) {
+          countEl.textContent = formatCount(updatedCount);
+        } else {
+          await fetchCount();
+        }
+      } catch (err) {
+        statusMsg.className = "status-msg status-error";
+        statusMsg.textContent = "Could not submit right now. Check your Apps Script deployment permissions.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign the Petition";
+      }
+    });
+
+    function getMatchSummary() {
+      if (matches.length === 0) return "";
+      const topNames = matches.slice(0, 3).map((m) => `${m.site} (${m.style})`).join(", ");
+      return `Papa Bear's keepers: ${topNames}.`;
+    }
+
+    function getShareMessage() {
+      const currentCount = countEl.textContent && countEl.textContent !== "—" ? countEl.textContent : "";
+      const countLine = currentCount ? ` (${currentCount} signed)` : "";
+      const matchPart = getMatchSummary();
+      return `Papa Bear's Stadium Match${countLine}. ${matchPart} ${SITE_URL}`.trim();
+    }
+
+    groupChatBtn.addEventListener("click", async () => {
+      const text = getShareMessage();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Papa Bear's Stadium Match",
+            text: text,
+            url: SITE_URL
+          });
+          shareFeedback.textContent = "Shared with your group chat.";
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        shareFeedback.textContent = "Copied group chat message + link.";
+      } catch (err) {
+        shareFeedback.textContent = text;
+      }
+    });
+
+    function createStoryImageDataUrl() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#0B162A";
+      ctx.fillRect(0, 0, canvas.width, 140);
+
+      ctx.fillStyle = "#E64100";
+      ctx.fillRect(0, 140, canvas.width, 24);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 36px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("PAPA BEAR'S STADIUM MATCH", canvas.width / 2, 84);
+
+      ctx.fillStyle = "#0B162A";
+      ctx.font = "900 96px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("SWIPE RIGHT", canvas.width / 2, 440);
+
+      ctx.fillStyle = "#E64100";
+      ctx.fillText("ON CHICAGO", canvas.width / 2, 560);
+
+      const featureLine = getMatchSummary() || "Swipe left or right on 12 stadium + roof profiles.";
+
+      ctx.strokeStyle = "#0B162A";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(90, 740, 900, 440);
+
+      ctx.fillStyle = "#E64100";
+      ctx.font = "800 34px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("KEEPERS", canvas.width / 2, 810);
+
+      ctx.fillStyle = "#0B162A";
+      ctx.font = "700 42px -apple-system, BlinkMacSystemFont, sans-serif";
+      const words = featureLine.split(" ");
+      let line = "";
+      let y = 890;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + " ";
+        if (ctx.measureText(testLine).width > 800 && i > 0) {
+          ctx.fillText(line.trim(), canvas.width / 2, y);
+          line = words[i] + " ";
+          y += 56;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) {
+        ctx.fillText(line.trim(), canvas.width / 2, y);
+      }
+
+      ctx.fillStyle = "#0B162A";
+      ctx.font = "900 50px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(`${countEl.textContent} SIGNATURES`, canvas.width / 2, 1380);
+
+      ctx.fillStyle = "#E64100";
+      ctx.fillRect(150, 1470, 780, 110);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 40px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("PLAY PAPA BEAR'S MATCH", canvas.width / 2, 1540);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    igStoryBtn.addEventListener("click", async () => {
+      const text = getShareMessage();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {}
+
+      const dataUrl = createStoryImageDataUrl();
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = "papa-bears-stadium-match-story.png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      shareFeedback.textContent = "Story graphic downloaded & caption copied—ready for IG Stories.";
+    });
+
+    renderDeck();
+    renderMatches();
+    fetchCount();
+  </script>
+</body>
+</html>
