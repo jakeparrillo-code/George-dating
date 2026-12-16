@@ -308,7 +308,7 @@
       background-color: var(--orange-hover);
     }
 
-    /* Matches & Reveal Sections */
+    /* Matches & Collapsed Others */
     .section-card {
       background-color: var(--surface);
       border: 1px solid var(--hairline);
@@ -348,8 +348,18 @@
       padding: 12px 14px;
       border-radius: 14px;
       background-color: var(--warm-stone);
+      border: 1px solid transparent;
       font-size: 0.9rem;
       font-weight: 700;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .match-row.tappable {
+      cursor: pointer;
+    }
+
+    .match-row.tappable:hover {
+      border-color: var(--ink);
     }
 
     .match-row-top {
@@ -366,8 +376,8 @@
     }
 
     .match-avatar {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center top;
@@ -375,15 +385,37 @@
       flex-shrink: 0;
     }
 
-    .match-sub {
+    .match-stadium-name {
       display: block;
       font-family: var(--serif);
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .match-location-name {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--orange);
     }
 
-    .match-tag {
+    .tap-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background-color: var(--orange);
+      color: var(--surface);
+      border: 1px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .revealed-pill {
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -393,7 +425,7 @@
     }
 
     .reveal-rendering {
-      margin-top: 10px;
+      margin-top: 12px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--hairline);
@@ -407,74 +439,41 @@
       display: block;
     }
 
-    .reveal-banner {
-      display: none;
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 14px;
-      background-color: var(--warm-stone);
-      border: 1px solid var(--hairline);
+    /* Collapsed Drawer for Other People */
+    .others-drawer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
     }
 
-    .reveal-banner.active {
-      display: block;
-    }
-
-    .reveal-title {
-      margin: 0 0 6px;
-      font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .reveal-copy {
-      margin: 0;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .reveal-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .reveal-site-card {
-      border: 1px solid var(--hairline);
-      border-radius: 14px;
-      overflow: hidden;
-      background-color: var(--warm-stone);
-    }
-
-    .reveal-site-card img {
+    .drawer-toggle {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-    }
-
-    .reveal-site-info {
-      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-    }
-
-    .reveal-site-name {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      font-weight: 600;
+      background-color: var(--surface);
       color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .reveal-site-alias {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
+    .drawer-toggle:hover {
+      border-color: var(--ink);
+      background-color: var(--warm-stone);
+    }
+
+    .drawer-body {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .drawer-body.open {
+      display: block;
     }
 
     .btn-row {
@@ -591,13 +590,19 @@
       <ul id="matchList" class="match-list"></ul>
 
       <div class="btn-row">
-        <button type="button" id="revealBtn" class="btn-reveal">Reveal Identities</button>
+        <button type="button" id="revealAllKeepersBtn" class="btn-reveal" style="display: none;">Reveal All Keepers</button>
         <button type="button" id="restartDeckBtn" class="btn-soft">Reset Discovery</button>
       </div>
 
-      <div id="revealBanner" class="reveal-banner" aria-live="polite">
-        <h3 id="revealTitle" class="reveal-title"></h3>
-        <p id="revealCopy" class="reveal-copy"></p>
+      <!-- Collapsed Others Section -->
+      <div class="others-drawer">
+        <button type="button" id="othersToggleBtn" class="drawer-toggle" aria-expanded="false">
+          <span id="othersToggleLabel">Everyone Else (6)</span>
+          <span id="othersArrow">▾</span>
+        </button>
+        <div id="othersDrawerBody" class="drawer-body">
+          <ul id="othersList" class="match-list" style="margin-bottom: 0;"></ul>
+        </div>
       </div>
     </section>
 
@@ -615,12 +620,13 @@
   <script>
     const SITE_URL = "https://BearsBelonginChicago.com";
 
-    // Portrait photos of people on the profiles; stadium renderings appear ONLY on reveals
+    // Portrait photos of people on the profiles; stadium renderings + stadium/location names appear ONLY after tapping to reveal
     const PROFILES = [
       {
         id: "michael_r",
         label: "Michael R.",
-        realSite: "Michael Reese Hospital (Bronzeville)",
+        stadiumName: "Michael Reese Stadium Concept",
+        locationName: "Bronzeville, Chicago",
         isChicago: true,
         age: "34",
         status: "Active today",
@@ -636,7 +642,8 @@
       {
         id: "ulysses_s",
         label: "Ulysses S.",
-        realSite: "U.S. Steel South Works",
+        stadiumName: "U.S. Steel South Works Stadium",
+        locationName: "South Chicago Lakefront, Chicago",
         isChicago: true,
         age: "38",
         status: "Active today",
@@ -652,7 +659,8 @@
       {
         id: "shields_w",
         label: "Shields W.",
-        realSite: "35th & Shields (Bridgeport)",
+        stadiumName: "35th & Shields Stadium",
+        locationName: "Bridgeport, Chicago",
         isChicago: true,
         age: "31",
         status: "Active now",
@@ -668,7 +676,8 @@
       {
         id: "arlington_p",
         label: "Arlington P.",
-        realSite: "Arlington Heights",
+        stadiumName: "Arlington Park Stadium",
+        locationName: "Arlington Heights, IL",
         isChicago: false,
         age: "36",
         status: "Active today",
@@ -684,7 +693,8 @@
       {
         id: "lakefront_l",
         label: "Lakefront L.",
-        realSite: "Museum Campus",
+        stadiumName: "Museum Campus Stadium",
+        locationName: "South Loop Lakefront, Chicago",
         isChicago: true,
         age: "29",
         status: "Active now",
@@ -700,7 +710,8 @@
       {
         id: "calumet_s",
         label: "Calumet S.",
-        realSite: "Hammond, IN",
+        stadiumName: "State-Line Stadium Proposal",
+        locationName: "Hammond, IN",
         isChicago: false,
         age: "35",
         status: "Active today",
@@ -737,7 +748,9 @@
     let idx = 0;
     let keepers = [];
     let busy = false;
-    let isRevealed = false;
+    // Tracks which profile IDs the user has tapped to reveal
+    let revealedIds = {};
+    let othersDrawerOpen = false;
 
     const cardStageEl = document.getElementById("cardStage");
     const progressTextEl = document.getElementById("progressText");
@@ -746,11 +759,13 @@
     const likeBtn = document.getElementById("likeBtn");
     const matchCountEl = document.getElementById("matchCount");
     const matchListEl = document.getElementById("matchList");
-    const revealBtn = document.getElementById("revealBtn");
+    const revealAllKeepersBtn = document.getElementById("revealAllKeepersBtn");
     const restartDeckBtn = document.getElementById("restartDeckBtn");
-    const revealBannerEl = document.getElementById("revealBanner");
-    const revealTitleEl = document.getElementById("revealTitle");
-    const revealCopyEl = document.getElementById("revealCopy");
+    const othersToggleBtn = document.getElementById("othersToggleBtn");
+    const othersToggleLabel = document.getElementById("othersToggleLabel");
+    const othersArrow = document.getElementById("othersArrow");
+    const othersDrawerBody = document.getElementById("othersDrawerBody");
+    const othersListEl = document.getElementById("othersList");
     const groupChatBtn = document.getElementById("groupChatBtn");
     const igStoryBtn = document.getElementById("igStoryBtn");
     const shareFeedback = document.getElementById("shareFeedback");
@@ -762,30 +777,12 @@
         progressFillEl.style.width = "100%";
         passBtn.disabled = true;
         likeBtn.disabled = true;
-        isRevealed = true;
-        renderKeepers();
-        renderRevealSummary();
-
-        const revealCardsHtml = PROFILES.map(
-          (site) => `
-            <div class="reveal-site-card">
-              <img src="${site.stadiumPhoto}" alt="${site.realSite}" onerror="this.onerror=null;this.src='${STADIUM_FALLBACK_SVG}'" />
-              <div class="reveal-site-info">
-                <div>
-                  <div class="reveal-site-name">${site.realSite}</div>
-                  <div class="reveal-site-alias">Profile: ${site.label}</div>
-                </div>
-                <span class="match-tag">${keepers.some((k) => k.id === site.id) ? "Matched ♥" : "Passed"}</span>
-              </div>
-            </div>
-          `
-        ).join("");
 
         cardStageEl.innerHTML = `
           <div class="prompt-card">
-            <div class="section-eyebrow">Identities Revealed</div>
-            <h2 class="section-heading">The real stadium sites behind all 6 profiles.</h2>
-            <div class="reveal-grid">${revealCardsHtml}</div>
+            <div class="section-eyebrow">Swiping Complete</div>
+            <h2 class="section-heading">Tap your matches below to reveal who you picked.</h2>
+            <p class="prompt-answer">Only your keepers are queued up below—tap any match to unmask the stadium and location.</p>
           </div>
         `;
         return;
@@ -838,7 +835,89 @@
       bindDrag();
     }
 
-    function renderKeepers() {
+    function buildProfileRow(profile, isKeeper) {
+      const li = document.createElement("li");
+      const revealed = Boolean(revealedIds[profile.id]);
+      li.className = revealed ? "match-row" : "match-row tappable";
+
+      if (!revealed) {
+        li.addEventListener("click", () => {
+          revealedIds[profile.id] = true;
+          renderLists();
+        });
+      }
+
+      const topRow = document.createElement("div");
+      topRow.className = "match-row-top";
+
+      const person = document.createElement("div");
+      person.className = "match-person";
+
+      const avatar = document.createElement("img");
+      avatar.className = "match-avatar";
+      avatar.src = profile.personPhoto;
+      avatar.alt = profile.label;
+      avatar.onerror = () => {
+        avatar.onerror = null;
+        avatar.src = PERSON_FALLBACK_SVG;
+      };
+
+      const textWrap = document.createElement("div");
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = profile.label;
+      textWrap.appendChild(nameSpan);
+
+      if (revealed) {
+        const stadiumSpan = document.createElement("span");
+        stadiumSpan.className = "match-stadium-name";
+        stadiumSpan.textContent = profile.stadiumName;
+
+        const locationSpan = document.createElement("span");
+        locationSpan.className = "match-location-name";
+        locationSpan.textContent = profile.locationName;
+
+        textWrap.appendChild(stadiumSpan);
+        textWrap.appendChild(locationSpan);
+      }
+
+      person.appendChild(avatar);
+      person.appendChild(textWrap);
+      topRow.appendChild(person);
+
+      if (!revealed) {
+        const tapBtn = document.createElement("span");
+        tapBtn.className = "tap-pill";
+        tapBtn.textContent = "Tap to reveal";
+        topRow.appendChild(tapBtn);
+      } else {
+        const tag = document.createElement("span");
+        tag.className = "revealed-pill";
+        tag.textContent = isKeeper ? (profile.isChicago ? "Chicago ♥" : "Out of Town") : "Revealed";
+        topRow.appendChild(tag);
+      }
+
+      li.appendChild(topRow);
+
+      if (revealed) {
+        const renderWrap = document.createElement("div");
+        renderWrap.className = "reveal-rendering";
+
+        const stadiumImg = document.createElement("img");
+        stadiumImg.src = profile.stadiumPhoto;
+        stadiumImg.alt = `${profile.stadiumName} — ${profile.locationName}`;
+        stadiumImg.onerror = () => {
+          stadiumImg.onerror = null;
+          stadiumImg.src = STADIUM_FALLBACK_SVG;
+        };
+
+        renderWrap.appendChild(stadiumImg);
+        li.appendChild(renderWrap);
+      }
+
+      return li;
+    }
+
+    function renderLists() {
       matchCountEl.textContent = String(keepers.length);
       matchListEl.innerHTML = "";
 
@@ -847,82 +926,24 @@
         li.className = "match-row";
         li.textContent = "No matches yet—tap ♥ or swipe right on a keeper.";
         matchListEl.appendChild(li);
-        return;
-      }
-
-      keepers.forEach((m) => {
-        const li = document.createElement("li");
-        li.className = "match-row";
-
-        const topRow = document.createElement("div");
-        topRow.className = "match-row-top";
-
-        const person = document.createElement("div");
-        person.className = "match-person";
-
-        const avatar = document.createElement("img");
-        avatar.className = "match-avatar";
-        avatar.src = m.personPhoto;
-        avatar.alt = m.label;
-        avatar.onerror = () => {
-          avatar.onerror = null;
-          avatar.src = PERSON_FALLBACK_SVG;
-        };
-
-        const textWrap = document.createElement("div");
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = m.label;
-        textWrap.appendChild(nameSpan);
-
-        if (isRevealed) {
-          const subSpan = document.createElement("span");
-          subSpan.className = "match-sub";
-          subSpan.textContent = m.realSite;
-          textWrap.appendChild(subSpan);
-        }
-
-        person.appendChild(avatar);
-        person.appendChild(textWrap);
-
-        const right = document.createElement("span");
-        right.className = "match-tag";
-        right.textContent = isRevealed ? (m.isChicago ? "Chicago" : "Out of Town") : "Matched";
-
-        topRow.appendChild(person);
-        topRow.appendChild(right);
-        li.appendChild(topRow);
-
-        // Stadium rendering appears ONLY after reveal
-        if (isRevealed) {
-          const renderWrap = document.createElement("div");
-          renderWrap.className = "reveal-rendering";
-
-          const stadiumImg = document.createElement("img");
-          stadiumImg.src = m.stadiumPhoto;
-          stadiumImg.alt = m.realSite;
-          stadiumImg.onerror = () => {
-            stadiumImg.onerror = null;
-            stadiumImg.src = STADIUM_FALLBACK_SVG;
-          };
-
-          renderWrap.appendChild(stadiumImg);
-          li.appendChild(renderWrap);
-        }
-
-        matchListEl.appendChild(li);
-      });
-    }
-
-    function renderRevealSummary() {
-      if (keepers.length === 0) {
-        revealTitleEl.textContent = "You passed on everyone.";
-        revealCopyEl.textContent = "All 6 profiles were Michael R. (Michael Reese), Ulysses S. (U.S. Steel South Works), Shields W. (35th & Shields), Arlington P. (Arlington Heights), Lakefront L. (Museum Campus), and Calumet S. (Hammond, IN).";
+        revealAllKeepersBtn.style.display = "none";
       } else {
-        const chicagoCount = keepers.filter((k) => k.isChicago).length;
-        revealTitleEl.textContent = `${chicagoCount} of ${keepers.length} matched in Chicago`;
-        revealCopyEl.textContent = keepers.map((k) => `${k.label} = ${k.realSite}`).join(" • ");
+        keepers.forEach((m) => {
+          matchListEl.appendChild(buildProfileRow(m, true));
+        });
+        const anyUnrevealedKeeper = keepers.some((k) => !revealedIds[k.id]);
+        revealAllKeepersBtn.style.display = anyUnrevealedKeeper ? "inline-block" : "none";
       }
-      revealBannerEl.classList.add("active");
+
+      // Everyone else (profiles not currently in keepers)
+      const keeperIds = new Set(keepers.map((k) => k.id));
+      const others = PROFILES.filter((p) => !keeperIds.has(p.id));
+      othersToggleLabel.textContent = `Everyone Else (${others.length})`;
+
+      othersListEl.innerHTML = "";
+      others.forEach((o) => {
+        othersListEl.appendChild(buildProfileRow(o, false));
+      });
     }
 
     function decide(liked) {
@@ -934,7 +955,7 @@
 
       if (liked) {
         keepers.push(current);
-        renderKeepers();
+        renderLists();
       }
 
       if (el) {
@@ -983,26 +1004,39 @@
     passBtn.addEventListener("click", () => decide(false));
     likeBtn.addEventListener("click", () => decide(true));
 
-    revealBtn.addEventListener("click", () => {
-      isRevealed = true;
-      renderKeepers();
-      renderRevealSummary();
+    revealAllKeepersBtn.addEventListener("click", () => {
+      keepers.forEach((k) => {
+        revealedIds[k.id] = true;
+      });
+      renderLists();
+    });
+
+    othersToggleBtn.addEventListener("click", () => {
+      othersDrawerOpen = !othersDrawerOpen;
+      othersDrawerBody.classList.toggle("open", othersDrawerOpen);
+      othersToggleBtn.setAttribute("aria-expanded", String(othersDrawerOpen));
+      othersArrow.textContent = othersDrawerOpen ? "▴" : "▾";
     });
 
     restartDeckBtn.addEventListener("click", () => {
       idx = 0;
       keepers = [];
+      revealedIds = {};
+      othersDrawerOpen = false;
+      othersDrawerBody.classList.remove("open");
+      othersToggleBtn.setAttribute("aria-expanded", "false");
+      othersArrow.textContent = "▾";
       busy = false;
-      isRevealed = false;
-      revealBannerEl.classList.remove("active");
-      renderKeepers();
+      renderLists();
       renderCard();
     });
 
     function getMatchSummary() {
       if (keepers.length === 0) return "";
-      const list = keepers.map((m) => (isRevealed ? `${m.label} (${m.realSite})` : m.label)).join(", ");
-      return `Matched with: ${list}.`;
+      const list = keepers
+        .map((m) => (revealedIds[m.id] ? `${m.label}: ${m.stadiumName} (${m.locationName})` : m.label))
+        .join(", ");
+      return `My keepers: ${list}.`;
     }
 
     function getShareMessage() {
@@ -1059,9 +1093,9 @@
       ctx.fillText("George Halas", canvas.width / 2, 430);
 
       ctx.fillStyle = "#E64100";
-      ctx.fillText("Blind Matches", canvas.width / 2, 545);
+      ctx.fillText("My Keepers", canvas.width / 2, 545);
 
-      const lineText = getMatchSummary() || "Swipe through 6 blind stadium profiles.";
+      const lineText = getMatchSummary() || "Swipe through 6 blind stadium profiles and tap to reveal.";
 
       ctx.fillStyle = "#F4EFEA";
       ctx.fillRect(90, 720, 900, 440);
@@ -1071,7 +1105,7 @@
 
       ctx.fillStyle = "#E64100";
       ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("KEEPERS", canvas.width / 2, 795);
+      ctx.fillText("MATCHES", canvas.width / 2, 795);
 
       ctx.fillStyle = "#0B162A";
       ctx.font = "500 44px 'Newsreader', Georgia, serif";
@@ -1119,7 +1153,7 @@
     });
 
     renderCard();
-    renderKeepers();
+    renderLists();
   </script>
 </body>
 </html>
