@@ -164,7 +164,7 @@
       white-space: nowrap;
     }
 
-    /* Photo Card */
+    /* Portrait Photo Card */
     .photo-frame {
       position: relative;
       width: 100%;
@@ -341,19 +341,22 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .match-row {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: var(--warm-stone);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .match-row-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background-color: var(--warm-stone);
-      font-size: 0.9rem;
-      font-weight: 700;
     }
 
     .match-person {
@@ -363,19 +366,20 @@
     }
 
     .match-avatar {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center top;
       border: 1.5px solid var(--ink);
+      flex-shrink: 0;
     }
 
     .match-sub {
       display: block;
       font-family: var(--serif);
-      font-size: 1.02rem;
-      font-weight: 500;
+      font-size: 1.05rem;
+      font-weight: 600;
       color: var(--orange);
     }
 
@@ -386,6 +390,21 @@
       letter-spacing: 0.05em;
       color: var(--orange);
       flex-shrink: 0;
+    }
+
+    .reveal-rendering {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+    }
+
+    .reveal-rendering img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
     }
 
     .reveal-banner {
@@ -413,6 +432,48 @@
       margin: 0;
       font-size: 0.88rem;
       font-weight: 600;
+      color: var(--muted);
+    }
+
+    .reveal-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .reveal-site-card {
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: var(--warm-stone);
+    }
+
+    .reveal-site-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reveal-site-info {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reveal-site-name {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .reveal-site-alias {
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--muted);
     }
 
@@ -554,6 +615,7 @@
   <script>
     const SITE_URL = "https://BearsBelonginChicago.com";
 
+    // Portrait photos of people on the profiles; stadium renderings appear ONLY on reveals
     const PROFILES = [
       {
         id: "michael_r",
@@ -562,7 +624,8 @@
         isChicago: true,
         age: "34",
         status: "Active today",
-        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        personPhoto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        stadiumPhoto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzyClpiswkaMceP7BGrX7P6DUL3Ac1-DGzXHFsMy3Biy4I_-Gkh1elvk0&s=10",
         photoCaption: "Big plans, big price tag",
         vitals: ["South Side", "Rail & bus nearby", "High redevelopment tab"],
         costQ: "Taxpayer cost & deal reality",
@@ -577,7 +640,8 @@
         isChicago: true,
         age: "38",
         status: "Active today",
-        photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+        personPhoto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+        stadiumPhoto: "https://related.widen.net/content/6vjcn50014/web/South%20Side%20Bears%20Stadium_Conceptual%20Rendering_Credit%20Related%20Midwest_Aerial%20View%20-%20Copy.jpg?crop=yes&k=c&w=1600&h=889&v=4b63be9d-20e6-4fb1-949d-2a06fe1b01d0&itok=S-I1y8Lg",
         photoCaption: "Lots of acreage, heavy prep",
         vitals: ["Lakefront south", "Needs transit buildout", "Cleanup costs upfront"],
         costQ: "Taxpayer cost & deal reality",
@@ -592,7 +656,8 @@
         isChicago: true,
         age: "31",
         status: "Active now",
-        photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+        personPhoto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+        stadiumPhoto: "https://cst.brightspotcdn.com/dims4/default/09ef481/2147483647/strip/true/crop/2048x1151+0+0/resize/820x461!/quality/90/?url=https%3A%2F%2Fchorus-production-cst-web.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fbd%2F95%2Fe471b43e4aef9fecc0dbfb914778%2F1000054049.PNG",
         photoCaption: "Two train lines and an expressway",
         vitals: ["Bridgeport", "Red + Green + Metra", "Existing stadium bones"],
         costQ: "Taxpayer cost & deal reality",
@@ -607,7 +672,8 @@
         isChicago: false,
         age: "36",
         status: "Active today",
-        photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+        personPhoto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+        stadiumPhoto: "https://chicagoyimby.com/wp-content/uploads/2025/10/Bears-Stadium-01.jpg",
         photoCaption: "Suburban space, tax headaches",
         vitals: ["Northwest suburbs", "Metra UP-NW", "Property-tax battle"],
         costQ: "Taxpayer cost & deal reality",
@@ -622,7 +688,8 @@
         isChicago: true,
         age: "29",
         status: "Active now",
-        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        personPhoto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        stadiumPhoto: "https://images.foxtv.com/static.fox32chicago.com/www.fox32chicago.com/content/uploads/2026/11/932/470/bears-bronzeville-stadium-renderings.png?ve=1&tl=1",
         photoCaption: "Million-dollar views, billion-dollar tab",
         vitals: ["Downtown lakefront", "Walkable + rail/bus", "Steep public subsidy pushback"],
         costQ: "Taxpayer cost & deal reality",
@@ -637,7 +704,8 @@
         isChicago: false,
         age: "35",
         status: "Active today",
-        photo: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=800&q=80",
+        personPhoto: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=800&q=80",
+        stadiumPhoto: "https://chicagoyimby.com/wp-content/uploads/2026/01/Gary-Stadium-07-1024x575.jpg",
         photoCaption: "Out-of-state pitch off the highway",
         vitals: ["Across state lines", "Highway-first", "Out-of-state incentives"],
         costQ: "Taxpayer cost & deal reality",
@@ -647,13 +715,22 @@
       }
     ];
 
-    const FALLBACK_SVG =
+    const PERSON_FALLBACK_SVG =
       "data:image/svg+xml;charset=UTF-8," +
       encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
           <rect width="800" height="1000" fill="#F4EFEA"/>
           <circle cx="400" cy="360" r="140" fill="#0B162A"/>
           <path d="M180 860 C180 650, 620 650, 620 860 Z" fill="#E64100"/>
+        </svg>`
+      );
+
+    const STADIUM_FALLBACK_SVG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+          <rect width="1200" height="675" fill="#0B162A"/>
+          <text x="600" y="355" text-anchor="middle" fill="#E64100" font-size="54" font-family="Georgia, serif">STADIUM RENDERING</text>
         </svg>`
       );
 
@@ -689,11 +766,26 @@
         renderKeepers();
         renderRevealSummary();
 
+        const revealCardsHtml = PROFILES.map(
+          (site) => `
+            <div class="reveal-site-card">
+              <img src="${site.stadiumPhoto}" alt="${site.realSite}" onerror="this.onerror=null;this.src='${STADIUM_FALLBACK_SVG}'" />
+              <div class="reveal-site-info">
+                <div>
+                  <div class="reveal-site-name">${site.realSite}</div>
+                  <div class="reveal-site-alias">Profile: ${site.label}</div>
+                </div>
+                <span class="match-tag">${keepers.some((k) => k.id === site.id) ? "Matched ♥" : "Passed"}</span>
+              </div>
+            </div>
+          `
+        ).join("");
+
         cardStageEl.innerHTML = `
           <div class="prompt-card">
             <div class="section-eyebrow">Identities Revealed</div>
-            <h2 class="section-heading">All 6 blind profiles unmasked.</h2>
-            <p class="prompt-answer">See who you matched with below and send it to the group chat.</p>
+            <h2 class="section-heading">The real stadium sites behind all 6 profiles.</h2>
+            <div class="reveal-grid">${revealCardsHtml}</div>
           </div>
         `;
         return;
@@ -717,7 +809,7 @@
           </div>
 
           <div class="photo-frame">
-            <img id="profilePhoto" src="${p.photo}" alt="${p.label}" />
+            <img id="profilePhoto" src="${p.personPhoto}" alt="${p.label}" />
             <div class="photo-caption">${p.photoCaption}</div>
           </div>
 
@@ -739,7 +831,7 @@
       if (imgEl) {
         imgEl.onerror = () => {
           imgEl.onerror = null;
-          imgEl.src = FALLBACK_SVG;
+          imgEl.src = PERSON_FALLBACK_SVG;
         };
       }
 
@@ -762,16 +854,19 @@
         const li = document.createElement("li");
         li.className = "match-row";
 
+        const topRow = document.createElement("div");
+        topRow.className = "match-row-top";
+
         const person = document.createElement("div");
         person.className = "match-person";
 
         const avatar = document.createElement("img");
         avatar.className = "match-avatar";
-        avatar.src = m.photo;
+        avatar.src = m.personPhoto;
         avatar.alt = m.label;
         avatar.onerror = () => {
           avatar.onerror = null;
-          avatar.src = FALLBACK_SVG;
+          avatar.src = PERSON_FALLBACK_SVG;
         };
 
         const textWrap = document.createElement("div");
@@ -793,8 +888,27 @@
         right.className = "match-tag";
         right.textContent = isRevealed ? (m.isChicago ? "Chicago" : "Out of Town") : "Matched";
 
-        li.appendChild(person);
-        li.appendChild(right);
+        topRow.appendChild(person);
+        topRow.appendChild(right);
+        li.appendChild(topRow);
+
+        // Stadium rendering appears ONLY after reveal
+        if (isRevealed) {
+          const renderWrap = document.createElement("div");
+          renderWrap.className = "reveal-rendering";
+
+          const stadiumImg = document.createElement("img");
+          stadiumImg.src = m.stadiumPhoto;
+          stadiumImg.alt = m.realSite;
+          stadiumImg.onerror = () => {
+            stadiumImg.onerror = null;
+            stadiumImg.src = STADIUM_FALLBACK_SVG;
+          };
+
+          renderWrap.appendChild(stadiumImg);
+          li.appendChild(renderWrap);
+        }
+
         matchListEl.appendChild(li);
       });
     }
