@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>I like it when you call me Big Papa (Bear)</title>
+  <title>Hinge — George Halas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -36,9 +36,9 @@
     }
 
     .app-shell {
-      max-width: 480px;
+      max-width: 440px;
       margin: 0 auto;
-      padding: 28px 18px 88px;
+      padding: 20px 16px 80px;
     }
 
     /* Top App Header */
@@ -46,16 +46,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--hairline);
     }
 
     .brand-wordmark {
       font-family: var(--serif);
-      font-size: 1.75rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
       color: var(--ink);
       line-height: 1;
     }
@@ -84,44 +84,17 @@
       background-color: var(--orange);
     }
 
-    /* Editorial Hero */
-    .hero-head {
-      margin-bottom: 22px;
-    }
-
-    .hero-title {
-      margin: 0 0 8px;
-      font-family: var(--serif);
-      font-size: clamp(2.05rem, 6.8vw, 2.7rem);
-      font-weight: 500;
-      line-height: 1.06;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-    }
-
-    .hero-title em {
-      color: var(--orange);
-      font-style: italic;
-    }
-
-    .hero-sub {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
     /* Progress Bar */
     .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .progress-track {
@@ -129,7 +102,7 @@
       background-color: var(--hairline);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .progress-fill {
@@ -138,79 +111,152 @@
       transition: width 0.25s ease;
     }
 
-    /* Hinge Profile Card */
-    .hinge-card {
-      background-color: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 10px 28px rgba(11, 22, 42, 0.05);
-      margin-bottom: 18px;
+    /* Hinge Feed Card */
+    .hinge-feed {
       transition: transform 0.22s ease, opacity 0.22s ease;
       user-select: none;
       touch-action: pan-y;
     }
 
-    .hinge-card.swipe-left {
-      transform: translateX(-36px) rotate(-2.5deg);
+    .hinge-feed.swipe-left {
+      transform: translateX(-38px) rotate(-2deg);
       opacity: 0.3;
     }
 
-    .hinge-card.swipe-right {
-      transform: translateX(36px) rotate(2.5deg);
+    .hinge-feed.swipe-right {
+      transform: translateX(38px) rotate(2deg);
       opacity: 0.3;
     }
 
-    .profile-meta-line {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--orange);
-      margin-bottom: 6px;
+    .name-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .profile-title {
-      margin: 0 0 14px;
+    .profile-name {
+      margin: 0;
       font-family: var(--serif);
-      font-size: 2rem;
-      font-weight: 500;
-      line-height: 1.12;
+      font-size: 2.1rem;
+      font-weight: 600;
+      line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
-    /* Hinge Prompt Blocks */
-    .prompt-card {
+    .profile-age {
+      font-family: var(--sans);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .active-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--orange);
       background-color: var(--warm-stone);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Photo Card */
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: var(--warm-stone);
+      border: 1px solid var(--hairline);
+      margin-bottom: 14px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background-color: rgba(255, 254, 253, 0.94);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+    }
+
+    /* Hinge Prompt Cards */
+    .prompt-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(11, 22, 42, 0.04);
     }
 
     .prompt-question {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .prompt-answer {
       margin: 0;
       font-family: var(--serif);
-      font-size: 1.3rem;
+      font-size: 1.42rem;
       font-weight: 500;
-      line-height: 1.28;
+      line-height: 1.26;
       color: var(--ink);
     }
 
-    /* Hinge Action Controls */
+    /* Hinge Vitals Strip */
+    .vitals-card {
+      background-color: var(--warm-stone);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .vital-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vital-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--orange);
+    }
+
+    /* Action Dock */
     .action-dock {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 24px;
-      margin: 18px 0 28px;
+      gap: 28px;
+      margin: 18px 0 30px;
     }
 
     .circle-btn {
@@ -223,7 +269,7 @@
     }
 
     .circle-btn:active:not(:disabled) {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .circle-btn:disabled {
@@ -232,14 +278,14 @@
     }
 
     .btn-skip {
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       background-color: var(--surface);
       color: var(--ink);
       border: 1.5px solid var(--hairline);
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(11, 22, 42, 0.05);
+      box-shadow: 0 6px 16px rgba(11, 22, 42, 0.07);
     }
 
     .btn-skip:hover:not(:disabled) {
@@ -253,26 +299,26 @@
       background-color: var(--orange);
       color: var(--surface);
       border: 2px solid var(--ink);
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(230, 65, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(230, 65, 0, 0.25);
     }
 
     .btn-like:hover:not(:disabled) {
       background-color: var(--orange-hover);
     }
 
-    /* Sections */
+    /* Matches & Share Sections */
     .section-card {
       background-color: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: 18px;
       padding: 20px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .section-eyebrow {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.07em;
@@ -303,11 +349,26 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
       background-color: var(--warm-stone);
       font-size: 0.9rem;
       font-weight: 700;
+    }
+
+    .match-person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .match-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 1.5px solid var(--ink);
     }
 
     .match-tag {
@@ -316,111 +377,6 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--orange);
-    }
-
-    /* Petition Counter & Form */
-    .count-card {
-      background-color: var(--ink);
-      color: var(--surface);
-      border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .count-num {
-      font-family: var(--serif);
-      font-size: 2.2rem;
-      font-weight: 500;
-      color: var(--orange);
-      line-height: 1;
-    }
-
-    .count-caption {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--surface);
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    label.field-label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-
-    input[type="text"],
-    input[type="email"] {
-      width: 100%;
-      padding: 12px 14px;
-      font-family: var(--sans);
-      font-size: 0.96rem;
-      color: var(--ink);
-      background-color: var(--bg);
-      border: 1px solid var(--hairline);
-      border-radius: 10px;
-    }
-
-    input[type="text"]:focus,
-    input[type="email"]:focus {
-      outline: none;
-      border-color: var(--ink);
-    }
-
-    .check-box {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 13px 14px;
-      border-radius: 12px;
-      background-color: var(--warm-stone);
-      margin: 16px 0 18px;
-      cursor: pointer;
-    }
-
-    .check-box input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--orange);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .check-label {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .btn-primary {
-      width: 100%;
-      background-color: var(--orange);
-      color: var(--surface);
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-      padding: 13px 20px;
-      font-family: var(--sans);
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--orange-hover);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
     }
 
     .btn-soft {
@@ -480,7 +436,7 @@
 
     .status-line {
       margin-top: 12px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--orange);
       min-height: 1.2rem;
@@ -494,13 +450,8 @@
       <div class="dater-pill"><span class="dater-dot"></span>George Halas</div>
     </header>
 
-    <div class="hero-head">
-      <h1 class="hero-title">I like it when you call me <em>Big Papa</em> (Bear).</h1>
-      <p class="hero-sub">Six blind site profiles. Read the cost and transit reality—swipe to match or pass.</p>
-    </div>
-
     <div class="progress-meta">
-      <span>Discovery</span>
+      <span>Standouts</span>
       <span id="progressText">1 of 6</span>
     </div>
     <div class="progress-track">
@@ -511,7 +462,7 @@
 
     <div class="action-dock" aria-label="Swipe actions">
       <button type="button" id="passBtn" class="circle-btn btn-skip" aria-label="Pass">✕</button>
-      <button type="button" id="likeBtn" class="circle-btn btn-like" aria-label="Match">♥</button>
+      <button type="button" id="likeBtn" class="circle-btn btn-like" aria-label="Like">♥</button>
     </div>
 
     <section class="section-card" aria-label="Matches">
@@ -519,41 +470,6 @@
       <h2 class="section-heading">Your Keepers (<span id="matchCount">0</span>)</h2>
       <ul id="matchList" class="match-list"></ul>
       <button type="button" id="restartDeckBtn" class="btn-soft">Reset Discovery</button>
-    </section>
-
-    <div class="count-card" aria-live="polite">
-      <div id="signatureCount" class="count-num">—</div>
-      <div class="count-caption">people who believe the Bears belong in Chicago</div>
-    </div>
-
-    <section class="section-card" aria-label="Petition">
-      <div class="section-eyebrow">Make It Official</div>
-      <h2 class="section-heading">I believe the Bears Belong in Chicago.</h2>
-
-      <form id="petitionForm" novalidate>
-        <div class="field">
-          <label class="field-label" for="name">Name</label>
-          <input id="name" name="name" type="text" placeholder="George Halas" required />
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="email">Email Address</label>
-          <input id="email" name="email" type="email" placeholder="papabear@chicago.com" required />
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="zip">Zip Code</label>
-          <input id="zip" name="zip" type="text" inputmode="numeric" maxlength="10" placeholder="60605" required />
-        </div>
-
-        <label class="check-box" for="confirmed">
-          <input id="confirmed" name="confirmed" type="checkbox" required />
-          <span class="check-label">Yes! The Bears Belong in Chicago.</span>
-        </label>
-
-        <button type="submit" id="submitBtn" class="btn-primary">Sign the Petition</button>
-        <div id="statusMsg" class="status-line" role="status" aria-live="polite"></div>
-      </form>
     </section>
 
     <section class="section-card" aria-label="Share">
@@ -568,16 +484,19 @@
   </div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby9uoTRjhHGEFPUkP0tyAUblN8jrtdlOTdW6HDWt7aA_P9tz_YPCIHDwAYZUeeUCKs/exec";
     const SITE_URL = "https://BearsBelonginChicago.com";
 
-    // Six blind site cards—no site names on cards, no dome vs. open-air tags
-    // Focused on taxpayer cost and transit options across most cards
+    // Six blind site profiles—no real site names revealed, no dome vs. open-air tags
+    // Portrait photo + Hinge prompts focused on taxpayer cost and transit options
     const PROFILES = [
       {
         id: "michael_r",
         label: "Michael R.",
-        kicker: "Blind Profile",
+        age: "34",
+        status: "Active today",
+        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        photoCaption: "Big plans, big price tag",
+        vitals: ["South Side", "Rail & bus nearby", "High redevelopment tab"],
         costQ: "Taxpayer cost & deal reality",
         costA: "Big redevelopment and infrastructure price tag, with ongoing talks over how much public money vs. team cash covers it.",
         transitQ: "Transit options",
@@ -586,7 +505,11 @@
       {
         id: "ulysses_s",
         label: "Ulysses S.",
-        kicker: "Blind Profile",
+        age: "38",
+        status: "Active today",
+        photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+        photoCaption: "Lots of acreage, heavy prep",
+        vitals: ["Lakefront south", "Needs transit buildout", "Cleanup costs upfront"],
         costQ: "Taxpayer cost & deal reality",
         costA: "Heavy upfront land cleanup and site-prep costs on a huge parcel, plus questions on public vs. private funding.",
         transitQ: "Transit options",
@@ -595,7 +518,11 @@
       {
         id: "shields_w",
         label: "Shields W.",
-        kicker: "Blind Profile",
+        age: "31",
+        status: "Active now",
+        photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+        photoCaption: "Two train lines and an expressway",
+        vitals: ["Bridgeport", "Red + Green + Metra", "Existing stadium bones"],
         costQ: "Taxpayer cost & deal reality",
         costA: "Avoids buying raw suburban land from scratch, with public infrastructure and stadium-authority financing still debated.",
         transitQ: "Transit options",
@@ -604,7 +531,11 @@
       {
         id: "arlington_p",
         label: "Arlington P.",
-        kicker: "Blind Profile",
+        age: "36",
+        status: "Active today",
+        photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+        photoCaption: "Suburban space, tax headaches",
+        vitals: ["Northwest suburbs", "Metra UP-NW", "Property-tax battle"],
         costQ: "Taxpayer cost & deal reality",
         costA: "Land is already owned, but property-tax battles, school funding questions, and hundreds of millions in surrounding road/infrastructure costs loom.",
         transitQ: "Transit options",
@@ -613,7 +544,11 @@
       {
         id: "lakefront_l",
         label: "Lakefront L.",
-        kicker: "Blind Profile",
+        age: "29",
+        status: "Active now",
+        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        photoCaption: "Million-dollar views, billion-dollar tab",
+        vitals: ["Downtown lakefront", "Walkable + rail/bus", "Steep public subsidy pushback"],
         costQ: "Taxpayer cost & deal reality",
         costA: "Massive price tag and fierce pushback against big public subsidies or taking more lakefront/park space.",
         transitQ: "Transit options",
@@ -622,13 +557,27 @@
       {
         id: "calumet_s",
         label: "Calumet S.",
-        kicker: "Blind Profile",
+        age: "35",
+        status: "Active today",
+        photo: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=800&q=80",
+        photoCaption: "Out-of-state pitch off the highway",
+        vitals: ["Across state lines", "Highway-first", "Out-of-state incentives"],
         costQ: "Taxpayer cost & deal reality",
         costA: "Backed by aggressive out-of-state incentives and a big public pitch, while raising questions about long-term value.",
         transitQ: "Transit options",
         transitA: "Highway-first access across the state line rather than CTA 'L' trains and city rail lines."
       }
     ];
+
+    const FALLBACK_SVG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+          <rect width="800" height="1000" fill="#F4EFEA"/>
+          <circle cx="400" cy="360" r="140" fill="#0B162A"/>
+          <path d="M180 860 C180 650, 620 650, 620 860 Z" fill="#E64100"/>
+        </svg>`
+      );
 
     let idx = 0;
     let keepers = [];
@@ -642,10 +591,6 @@
     const matchCountEl = document.getElementById("matchCount");
     const matchListEl = document.getElementById("matchList");
     const restartDeckBtn = document.getElementById("restartDeckBtn");
-    const countEl = document.getElementById("signatureCount");
-    const form = document.getElementById("petitionForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const statusMsg = document.getElementById("statusMsg");
     const groupChatBtn = document.getElementById("groupChatBtn");
     const igStoryBtn = document.getElementById("igStoryBtn");
     const shareFeedback = document.getElementById("shareFeedback");
@@ -659,13 +604,10 @@
         likeBtn.disabled = true;
 
         cardStageEl.innerHTML = `
-          <div class="hinge-card">
-            <div class="profile-meta-line">All Profiles Seen</div>
-            <h2 class="profile-title" style="margin-bottom:8px;">You've reviewed all 6 blind profiles.</h2>
-            <div class="prompt-card">
-              <div class="prompt-question">Your next move</div>
-              <p class="prompt-answer">Check your matches below, sign the petition, and share your picks.</p>
-            </div>
+          <div class="prompt-card">
+            <div class="section-eyebrow">All Profiles Seen</div>
+            <h2 class="section-heading">You've reviewed all 6 profiles.</h2>
+            <p class="prompt-answer">Check your matches below and share your picks with the group chat.</p>
           </div>
         `;
         return;
@@ -677,15 +619,28 @@
       passBtn.disabled = false;
       likeBtn.disabled = false;
 
+      const vitalsHtml = p.vitals
+        .map((v) => `<span class="vital-item"><span class="vital-dot"></span>${v}</span>`)
+        .join("");
+
       cardStageEl.innerHTML = `
-        <article id="activeHingeCard" class="hinge-card">
-          <div class="profile-meta-line">${p.kicker}</div>
-          <h2 class="profile-title">${p.label}</h2>
+        <article id="activeHingeCard" class="hinge-feed">
+          <div class="name-header">
+            <h2 class="profile-name">${p.label}<span class="profile-age">${p.age}</span></h2>
+            <span class="active-tag">${p.status}</span>
+          </div>
+
+          <div class="photo-frame">
+            <img id="profilePhoto" src="${p.photo}" alt="${p.label}" />
+            <div class="photo-caption">${p.photoCaption}</div>
+          </div>
 
           <div class="prompt-card">
             <div class="prompt-question">${p.costQ}</div>
             <p class="prompt-answer">${p.costA}</p>
           </div>
+
+          <div class="vitals-card">${vitalsHtml}</div>
 
           <div class="prompt-card">
             <div class="prompt-question">${p.transitQ}</div>
@@ -693,6 +648,14 @@
           </div>
         </article>
       `;
+
+      const imgEl = document.getElementById("profilePhoto");
+      if (imgEl) {
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = FALLBACK_SVG;
+        };
+      }
 
       bindDrag();
     }
@@ -713,14 +676,29 @@
         const li = document.createElement("li");
         li.className = "match-row";
 
-        const left = document.createElement("span");
-        left.textContent = m.label;
+        const person = document.createElement("div");
+        person.className = "match-person";
+
+        const avatar = document.createElement("img");
+        avatar.className = "match-avatar";
+        avatar.src = m.photo;
+        avatar.alt = m.label;
+        avatar.onerror = () => {
+          avatar.onerror = null;
+          avatar.src = FALLBACK_SVG;
+        };
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = m.label;
+
+        person.appendChild(avatar);
+        person.appendChild(nameSpan);
 
         const right = document.createElement("span");
         right.className = "match-tag";
         right.textContent = "Matched";
 
-        li.appendChild(left);
+        li.appendChild(person);
         li.appendChild(right);
         matchListEl.appendChild(li);
       });
@@ -766,7 +744,7 @@
         (e) => {
           if (!moving) return;
           const dx = e.clientX - startX;
-          el.style.transform = `translateX(${dx}px) rotate(${dx * 0.025}deg)`;
+          el.style.transform = `translateX(${dx}px) rotate(${dx * 0.02}deg)`;
         },
         { passive: true }
       );
@@ -792,83 +770,6 @@
       renderCard();
     });
 
-    function formatCount(val) {
-      const num = Number(val);
-      return Number.isFinite(num) ? num.toLocaleString() : "0";
-    }
-
-    async function fetchCount() {
-      try {
-        const res = await fetch(WEB_APP_URL, { method: "GET" });
-        const data = await res.json();
-        if (data && data.status === "success" && typeof data.count !== "undefined") {
-          countEl.textContent = formatCount(data.count);
-        }
-      } catch (err) {
-        if (countEl.textContent === "—") {
-          countEl.textContent = "0";
-        }
-      }
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      statusMsg.textContent = "";
-
-      const name = form.name.value.trim();
-      const email = form.email.value.trim();
-      const zip = form.zip.value.trim();
-      const confirmed = form.confirmed.checked;
-
-      if (!name || !email || !zip) {
-        statusMsg.textContent = "Please fill out your name, email address, and zip code.";
-        return;
-      }
-
-      if (!confirmed) {
-        statusMsg.textContent = "Check the box to confirm: Yes! The Bears Belong in Chicago.";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting...";
-
-      try {
-        const params = new URLSearchParams();
-        params.append("name", name);
-        params.append("email", email);
-        params.append("zip", zip);
-        params.append("confirmed", "true");
-
-        const res = await fetch(WEB_APP_URL, {
-          method: "POST",
-          body: params
-        });
-
-        let updatedCount = null;
-        try {
-          const data = await res.json();
-          if (data && typeof data.count !== "undefined") {
-            updatedCount = data.count;
-          }
-        } catch (_) {}
-
-        form.reset();
-        statusMsg.textContent = "Signed. Bears belong in Chicago.";
-
-        if (updatedCount !== null) {
-          countEl.textContent = formatCount(updatedCount);
-        } else {
-          await fetchCount();
-        }
-      } catch (err) {
-        statusMsg.textContent = "Could not submit right now. Check your Apps Script deployment permissions.";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Sign the Petition";
-      }
-    });
-
     function getMatchSummary() {
       if (keepers.length === 0) return "";
       const list = keepers.map((m) => m.label).join(", ");
@@ -876,10 +777,8 @@
     }
 
     function getShareMessage() {
-      const c = countEl.textContent && countEl.textContent !== "—" ? countEl.textContent : "";
-      const cPart = c ? ` (${c} signed)` : "";
       const mPart = getMatchSummary();
-      return `I like it when you call me Big Papa (Bear)${cPart}. ${mPart} ${SITE_URL}`.trim();
+      return `George Halas on Hinge. ${mPart} ${SITE_URL}`.trim();
     }
 
     groupChatBtn.addEventListener("click", async () => {
@@ -887,7 +786,7 @@
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "I like it when you call me Big Papa (Bear)",
+            title: "Hinge — George Halas",
             text: text,
             url: SITE_URL
           });
@@ -922,18 +821,18 @@
       ctx.fillRect(0, 136, canvas.width, 20);
 
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "700 32px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "700 34px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("I LIKE IT WHEN YOU CALL ME BIG PAPA (BEAR)", canvas.width / 2, 82);
+      ctx.fillText("HINGE • GEORGE HALAS", canvas.width / 2, 82);
 
       ctx.fillStyle = "#0B162A";
-      ctx.font = "500 92px 'Newsreader', Georgia, serif";
-      ctx.fillText("Big Papa", canvas.width / 2, 430);
+      ctx.font = "500 96px 'Newsreader', Georgia, serif";
+      ctx.fillText("George Halas", canvas.width / 2, 430);
 
       ctx.fillStyle = "#E64100";
-      ctx.fillText("Blind Match", canvas.width / 2, 545);
+      ctx.fillText("Blind Matches", canvas.width / 2, 545);
 
-      const lineText = getMatchSummary() || "Swipe through 6 blind site profiles.";
+      const lineText = getMatchSummary() || "Swipe through 6 blind stadium profiles.";
 
       ctx.fillStyle = "#F4EFEA";
       ctx.fillRect(90, 720, 900, 440);
@@ -943,7 +842,7 @@
 
       ctx.fillStyle = "#E64100";
       ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("MY MATCHES", canvas.width / 2, 795);
+      ctx.fillText("KEEPERS", canvas.width / 2, 795);
 
       ctx.fillStyle = "#0B162A";
       ctx.font = "500 44px 'Newsreader', Georgia, serif";
@@ -964,15 +863,11 @@
         ctx.fillText(line.trim(), canvas.width / 2, y);
       }
 
-      ctx.fillStyle = "#0B162A";
-      ctx.font = "500 50px 'Newsreader', Georgia, serif";
-      ctx.fillText(`${countEl.textContent} Signatures`, canvas.width / 2, 1365);
-
       ctx.fillStyle = "#E64100";
       ctx.fillRect(170, 1460, 740, 108);
       ctx.fillStyle = "#FFFFFF";
       ctx.font = "800 38px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("SIGN THE PETITION", canvas.width / 2, 1528);
+      ctx.fillText("SEE WHO GEORGE MATCHED", canvas.width / 2, 1528);
 
       return canvas.toDataURL("image/png");
     }
@@ -986,7 +881,7 @@
       const dataUrl = createStoryImageDataUrl();
       const link = document.createElement("a");
       link.href = dataUrl;
-      link.download = "big-papa-bear-story.png";
+      link.download = "hinge-george-halas-story.png";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -996,7 +891,6 @@
 
     renderCard();
     renderKeepers();
-    fetchCount();
   </script>
 </body>
 </html>
