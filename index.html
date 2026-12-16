@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Papa Bear on Hinge — Stadium Match</title>
+  <title>I like it when you call me Big Papa (Bear)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -92,7 +92,7 @@
     .hero-title {
       margin: 0 0 8px;
       font-family: var(--serif);
-      font-size: clamp(2.1rem, 7vw, 2.75rem);
+      font-size: clamp(2.05rem, 6.8vw, 2.7rem);
       font-weight: 500;
       line-height: 1.06;
       letter-spacing: -0.025em;
@@ -166,43 +166,18 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
-      color: var(--muted);
+      color: var(--orange);
       margin-bottom: 6px;
     }
 
-    .profile-header-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
     .profile-title {
-      margin: 0;
+      margin: 0 0 14px;
       font-family: var(--serif);
-      font-size: 1.9rem;
+      font-size: 2rem;
       font-weight: 500;
       line-height: 1.12;
       letter-spacing: -0.02em;
       color: var(--ink);
-    }
-
-    .roof-pill {
-      flex-shrink: 0;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background-color: var(--ink);
-      color: var(--surface);
-    }
-
-    .roof-pill.is-dome {
-      background-color: var(--orange);
-      color: var(--surface);
     }
 
     /* Hinge Prompt Blocks */
@@ -223,34 +198,10 @@
     .prompt-answer {
       margin: 0;
       font-family: var(--serif);
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 500;
       line-height: 1.28;
       color: var(--ink);
-    }
-
-    .details-strip {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--hairline);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      font-size: 0.8rem;
-    }
-
-    .detail-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-
-    .detail-value {
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 2px;
     }
 
     /* Hinge Action Controls */
@@ -544,16 +495,16 @@
     </header>
 
     <div class="hero-head">
-      <h1 class="hero-title">Designed to <em>belong</em> in Chicago.</h1>
-      <p class="hero-sub">Twelve site + roof profiles. Prompt-by-prompt chemistry—swipe to match or pass.</p>
+      <h1 class="hero-title">I like it when you call me <em>Big Papa</em> (Bear).</h1>
+      <p class="hero-sub">Six blind site profiles. Read the cost and transit reality—swipe to match or pass.</p>
     </div>
 
     <div class="progress-meta">
       <span>Discovery</span>
-      <span id="progressText">1 of 12</span>
+      <span id="progressText">1 of 6</span>
     </div>
     <div class="progress-track">
-      <div id="progressFill" class="progress-fill" style="width: 8.33%;"></div>
+      <div id="progressFill" class="progress-fill" style="width: 16.67%;"></div>
     </div>
 
     <div id="cardStage"></div>
@@ -620,150 +571,62 @@
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby9uoTRjhHGEFPUkP0tyAUblN8jrtdlOTdW6HDWt7aA_P9tz_YPCIHDwAYZUeeUCKs/exec";
     const SITE_URL = "https://BearsBelonginChicago.com";
 
+    // Six blind site cards—no site names on cards, no dome vs. open-air tags
+    // Focused on taxpayer cost and transit options across most cards
     const PROFILES = [
       {
-        id: "35th_shields_open",
-        site: "35th & Shields",
-        roof: "Open-Air",
-        neighborhood: "Bridgeport • Chicago",
-        prompt1Q: "A Sunday with me looks like...",
-        prompt1A: "Stepping off the train, grabbing an Italian beef, and keeping the fight song honest.",
-        prompt2Q: "I'm looking for...",
-        prompt2A: "Real city roots and easy transit without a suburban trek.",
-        vibe: "South Side classic",
-        watchout: "Cold winter wind"
+        id: "michael_r",
+        label: "Michael R.",
+        kicker: "Blind Profile",
+        costQ: "Taxpayer cost & deal reality",
+        costA: "Big redevelopment and infrastructure price tag, with ongoing talks over how much public money vs. team cash covers it.",
+        transitQ: "Transit options",
+        transitA: "Near existing city rail and bus routes, though game-day crowds would test station capacity and street flow."
       },
       {
-        id: "35th_shields_dome",
-        site: "35th & Shields",
-        roof: "Domed",
-        neighborhood: "Bridgeport • Chicago",
-        prompt1Q: "My ideal first date is...",
-        prompt1A: "A February Final Four or big concert under a roof—still in Chicago.",
-        prompt2Q: "Green flags only...",
-        prompt2A: "Trains, expressways, and staying inside city limits.",
-        vibe: "All-season city",
-        watchout: "Dome price tag"
+        id: "ulysses_s",
+        label: "Ulysses S.",
+        kicker: "Blind Profile",
+        costQ: "Taxpayer cost & deal reality",
+        costA: "Heavy upfront land cleanup and site-prep costs on a huge parcel, plus questions on public vs. private funding.",
+        transitQ: "Transit options",
+        transitA: "Needs major transit and roadway upgrades to move tens of thousands of fans cleanly on game days."
       },
       {
-        id: "arlington_heights_dome",
-        site: "Arlington Heights",
-        roof: "Domed",
-        neighborhood: "Northwest Suburb • IL",
-        prompt1Q: "Two truths and a lie...",
-        prompt1A: "Big campus, domed roof, and a much longer ride if you live in the city.",
-        prompt2Q: "Don't match if...",
-        prompt2A: "You want to keep the team right inside Chicago.",
-        vibe: "Suburban megacampus",
-        watchout: "Tax & transit debates"
+        id: "shields_w",
+        label: "Shields W.",
+        kicker: "Blind Profile",
+        costQ: "Taxpayer cost & deal reality",
+        costA: "Avoids buying raw suburban land from scratch, with public infrastructure and stadium-authority financing still debated.",
+        transitQ: "Transit options",
+        transitA: "Right next to Red Line, Green Line, Metra, and expressway ramps—one of the easiest transit setups around."
       },
       {
-        id: "arlington_heights_open",
-        site: "Arlington Heights",
-        roof: "Open-Air",
-        neighborhood: "Northwest Suburb • IL",
-        prompt1Q: "My biggest dealbreaker...",
-        prompt1A: "Leaving city energy behind—even with wide-open suburban space.",
-        prompt2Q: "I'll win you over if...",
-        prompt2A: "You want open sky and lots of room without a roof bill.",
-        vibe: "Open suburban lot",
-        watchout: "City commute pushback"
+        id: "arlington_p",
+        label: "Arlington P.",
+        kicker: "Blind Profile",
+        costQ: "Taxpayer cost & deal reality",
+        costA: "Land is already owned, but property-tax battles, school funding questions, and hundreds of millions in surrounding road/infrastructure costs loom.",
+        transitQ: "Transit options",
+        transitA: "Anchored by Metra UP-NW and suburban roads, though it is a longer trip for fans coming from the city."
       },
       {
-        id: "michael_reese_dome",
-        site: "Michael Reese Hospital",
-        roof: "Domed",
-        neighborhood: "Bronzeville • Chicago",
-        prompt1Q: "The most spontaneous thing I've done...",
-        prompt1A: "Turned a historic South Side site into a year-round domed district.",
-        prompt2Q: "Together we could...",
-        prompt2A: "Bring major events and neighborhood upside back to Bronzeville.",
-        vibe: "Bronzeville master plan",
-        watchout: "Site & cost hurdles"
+        id: "lakefront_l",
+        label: "Lakefront L.",
+        kicker: "Blind Profile",
+        costQ: "Taxpayer cost & deal reality",
+        costA: "Massive price tag and fierce pushback against big public subsidies or taking more lakefront/park space.",
+        transitQ: "Transit options",
+        transitA: "Walkable from downtown with rail, bus, and express bus options, even when bottlenecked near the park."
       },
       {
-        id: "michael_reese_open",
-        site: "Michael Reese Hospital",
-        roof: "Open-Air",
-        neighborhood: "Bronzeville • Chicago",
-        prompt1Q: "We're the same type if...",
-        prompt1A: "You want Chicago loyalty and open-air football without dome sticker shock.",
-        prompt2Q: "Typical Sunday...",
-        prompt2A: "South Side energy, lake breeze, and zero suburban detours.",
-        vibe: "Bronzeville & open sky",
-        watchout: "Land & utility prep"
-      },
-      {
-        id: "museum_campus_open",
-        site: "Museum Campus",
-        roof: "Open-Air",
-        neighborhood: "Lakefront • Chicago",
-        prompt1Q: "I'm weirdly attracted to...",
-        prompt1A: "Skyline views, lakefront tradition, and lyrics that don't need rewriting.",
-        prompt2Q: "I'll know it's real when...",
-        prompt2A: "December wind hits the lakefront and nobody flinches.",
-        vibe: "Iconic lakefront",
-        watchout: "Tight footprint & wind"
-      },
-      {
-        id: "museum_campus_dome",
-        site: "Museum Campus",
-        roof: "Domed",
-        neighborhood: "Lakefront • Chicago",
-        prompt1Q: "A life goal of mine...",
-        prompt1A: "Keeping the prime lakefront spot while shielding fans from winter gusts.",
-        prompt2Q: "My love language is...",
-        prompt2A: "Downtown convenience paired with year-round event shelter.",
-        vibe: "Lakefront + dome",
-        watchout: "High cost & park rules"
-      },
-      {
-        id: "south_works_open",
-        site: "U.S. Steel South Works",
-        roof: "Open-Air",
-        neighborhood: "South Chicago • Lakefront",
-        prompt1Q: "Unpopular opinion...",
-        prompt1A: "Massive South Side lakefront acreage beats starting fresh in the suburbs.",
-        prompt2Q: "Looking for someone who...",
-        prompt2A: "Appreciates big lakefront vision and open-air grit.",
-        vibe: "South Works lakefront",
-        watchout: "Cleanup & transit work"
-      },
-      {
-        id: "south_works_dome",
-        site: "U.S. Steel South Works",
-        roof: "Domed",
-        neighborhood: "South Chicago • Lakefront",
-        prompt1Q: "All I ask is that you...",
-        prompt1A: "Give this huge lakefront site a dome and let it host big events all year.",
-        prompt2Q: "What makes us work...",
-        prompt2A: "Serious space inside Chicago without surrendering the city.",
-        vibe: "Big lakefront dome",
-        watchout: "Longer build timeline"
-      },
-      {
-        id: "hammond_open",
-        site: "Hammond, IN",
-        roof: "Open-Air",
-        neighborhood: "State Line • Indiana",
-        prompt1Q: "I'll swipe left on myself if...",
-        prompt1A: "I try to tell Chicago fans that crossing into Indiana feels like home.",
-        prompt2Q: "Be honest with me...",
-        prompt2A: "Highway incentives are one thing—smokestacks are another.",
-        vibe: "Across the border",
-        watchout: "Leaves IL & smokestacks"
-      },
-      {
-        id: "hammond_dome",
-        site: "Hammond, IN",
-        roof: "Domed",
-        neighborhood: "State Line • Indiana",
-        prompt1Q: "I'm convinced that...",
-        prompt1A: "A dome across the Indiana line is a hard sell for Bears loyalty.",
-        prompt2Q: "My red flag...",
-        prompt2A: "Trading Chicago pride for a state-line deal.",
-        vibe: "Border-state dome",
-        watchout: "Fan pushback"
+        id: "calumet_s",
+        label: "Calumet S.",
+        kicker: "Blind Profile",
+        costQ: "Taxpayer cost & deal reality",
+        costA: "Backed by aggressive out-of-state incentives and a big public pitch, while raising questions about long-term value.",
+        transitQ: "Transit options",
+        transitA: "Highway-first access across the state line rather than CTA 'L' trains and city rail lines."
       }
     ];
 
@@ -798,7 +661,7 @@
         cardStageEl.innerHTML = `
           <div class="hinge-card">
             <div class="profile-meta-line">All Profiles Seen</div>
-            <h2 class="profile-title" style="margin-bottom:8px;">You've reviewed all 12 options.</h2>
+            <h2 class="profile-title" style="margin-bottom:8px;">You've reviewed all 6 blind profiles.</h2>
             <div class="prompt-card">
               <div class="prompt-question">Your next move</div>
               <p class="prompt-answer">Check your matches below, sign the petition, and share your picks.</p>
@@ -814,35 +677,19 @@
       passBtn.disabled = false;
       likeBtn.disabled = false;
 
-      const roofClass = p.roof === "Domed" ? "roof-pill is-dome" : "roof-pill";
-
       cardStageEl.innerHTML = `
         <article id="activeHingeCard" class="hinge-card">
-          <div class="profile-meta-line">${p.neighborhood}</div>
-          <div class="profile-header-row">
-            <h2 class="profile-title">${p.site}</h2>
-            <span class="${roofClass}">${p.roof}</span>
+          <div class="profile-meta-line">${p.kicker}</div>
+          <h2 class="profile-title">${p.label}</h2>
+
+          <div class="prompt-card">
+            <div class="prompt-question">${p.costQ}</div>
+            <p class="prompt-answer">${p.costA}</p>
           </div>
 
           <div class="prompt-card">
-            <div class="prompt-question">${p.prompt1Q}</div>
-            <p class="prompt-answer">${p.prompt1A}</p>
-          </div>
-
-          <div class="prompt-card">
-            <div class="prompt-question">${p.prompt2Q}</div>
-            <p class="prompt-answer">${p.prompt2A}</p>
-          </div>
-
-          <div class="details-strip">
-            <div>
-              <div class="detail-label">Vibe</div>
-              <div class="detail-value">${p.vibe}</div>
-            </div>
-            <div>
-              <div class="detail-label">Watchout</div>
-              <div class="detail-value">${p.watchout}</div>
-            </div>
+            <div class="prompt-question">${p.transitQ}</div>
+            <p class="prompt-answer">${p.transitA}</p>
           </div>
         </article>
       `;
@@ -867,7 +714,7 @@
         li.className = "match-row";
 
         const left = document.createElement("span");
-        left.textContent = `${m.site} • ${m.roof}`;
+        left.textContent = m.label;
 
         const right = document.createElement("span");
         right.className = "match-tag";
@@ -1024,7 +871,7 @@
 
     function getMatchSummary() {
       if (keepers.length === 0) return "";
-      const list = keepers.slice(0, 3).map((m) => `${m.site} (${m.roof})`).join(", ");
+      const list = keepers.map((m) => m.label).join(", ");
       return `Matched with: ${list}.`;
     }
 
@@ -1032,7 +879,7 @@
       const c = countEl.textContent && countEl.textContent !== "—" ? countEl.textContent : "";
       const cPart = c ? ` (${c} signed)` : "";
       const mPart = getMatchSummary();
-      return `Papa Bear on Hinge${cPart}. ${mPart} ${SITE_URL}`.trim();
+      return `I like it when you call me Big Papa (Bear)${cPart}. ${mPart} ${SITE_URL}`.trim();
     }
 
     groupChatBtn.addEventListener("click", async () => {
@@ -1040,7 +887,7 @@
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "Papa Bear on Hinge",
+            title: "I like it when you call me Big Papa (Bear)",
             text: text,
             url: SITE_URL
           });
@@ -1075,18 +922,18 @@
       ctx.fillRect(0, 136, canvas.width, 20);
 
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "700 34px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "700 32px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("PAPA BEAR ON HINGE", canvas.width / 2, 82);
+      ctx.fillText("I LIKE IT WHEN YOU CALL ME BIG PAPA (BEAR)", canvas.width / 2, 82);
 
       ctx.fillStyle = "#0B162A";
-      ctx.font = "500 96px 'Newsreader', Georgia, serif";
-      ctx.fillText("Designed to", canvas.width / 2, 430);
+      ctx.font = "500 92px 'Newsreader', Georgia, serif";
+      ctx.fillText("Big Papa", canvas.width / 2, 430);
 
       ctx.fillStyle = "#E64100";
-      ctx.fillText("belong in Chicago.", canvas.width / 2, 545);
+      ctx.fillText("Blind Match", canvas.width / 2, 545);
 
-      const lineText = getMatchSummary() || "Swipe through 12 stadium + roof profiles.";
+      const lineText = getMatchSummary() || "Swipe through 6 blind site profiles.";
 
       ctx.fillStyle = "#F4EFEA";
       ctx.fillRect(90, 720, 900, 440);
@@ -1139,7 +986,7 @@
       const dataUrl = createStoryImageDataUrl();
       const link = document.createElement("a");
       link.href = dataUrl;
-      link.download = "papa-bear-hinge-story.png";
+      link.download = "big-papa-bear-story.png";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
